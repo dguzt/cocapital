@@ -401,7 +401,9 @@ export const en: Dictionary = {
     voided: "Voided",
     overdue: (n: number) => `⚠ ${n} overdue`,
     onTrack: "on track",
-    detailSubtitle: (capital: string, rate: string) => `${capital} at ${rate}%`,
+    detailSubtitle: (capital: string, rate: string) =>
+      `${capital} at ${rate} total`,
+    totalRate: (rate: string) => `${rate} total`,
     summary: {
       lent: "Lent",
       expectedProfit: "Expected profit",

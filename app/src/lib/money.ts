@@ -48,6 +48,17 @@ export function formatCents(c: Cents): string {
 }
 
 /**
+ * Formats how much one amount is of another: 1750 of 35000 → "5%".
+ *
+ * @param part - The amount to express as a percentage.
+ * @param whole - The positive amount it is compared to.
+ * @returns The percentage with at most one decimal, none when it is exact.
+ */
+export function formatPercentOf(part: Cents, whole: Cents): string {
+  return `${Math.round((part * 1000) / whole) / 10}%`;
+}
+
+/**
  * Split a total into `parts` near-equal integer amounts.
  * The last part absorbs the remainder, so the parts always add up to total.
  */

@@ -404,7 +404,9 @@ export const es = {
     voided: "Anulado",
     overdue: (n: number) => `⚠ ${n} vencida${n > 1 ? "s" : ""}`,
     onTrack: "al día",
-    detailSubtitle: (capital: string, rate: string) => `${capital} al ${rate}%`,
+    detailSubtitle: (capital: string, rate: string) =>
+      `${capital} al ${rate} total`,
+    totalRate: (rate: string) => `${rate} total`,
     summary: {
       lent: "Prestado",
       expectedProfit: "Ganancia esperada",
