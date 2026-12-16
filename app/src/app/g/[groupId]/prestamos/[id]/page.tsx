@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { formatDayMonth, isOverdue, todayInLima } from "@/lib/dates";
 import { groupPath } from "@/lib/group-path";
-import { formatCents } from "@/lib/money";
+import { formatCents, formatPercentOf } from "@/lib/money";
 
 export default async function LoanDetailPage({
   params,
@@ -54,14 +54,13 @@ export default async function LoanDetailPage({
   const collectedCount = loan.value.installments.filter(
     (i) => i.status === "collected",
   ).length;
-  const rate = (loan.value.rateBps / 100).toFixed(
-    loan.value.rateBps % 100 === 0 ? 0 : 2,
-  );
+  const rate = formatPercentOf(loan.value.expectedInterest, loan.value.capital);
   const summary = [
     { label: t.summary.lent, value: loan.value.capital, cls: "" },
     {
       label: t.summary.expectedProfit,
       value: loan.value.expectedInterest,
+      detail: t.totalRate(rate),
       cls: "text-emerald-400",
     },
     { label: t.summary.collected, value: loan.value.collectedAmount, cls: "" },
@@ -123,9 +122,14 @@ export default async function LoanDetailPage({
                 {s.label}
               </p>
               <p
-                className={`mt-1.5 font-mono text-lg font-semibold tabular-nums ${s.cls}`}
+                className={`mt-1.5 flex flex-wrap items-baseline gap-x-2 font-mono text-lg font-semibold tabular-nums ${s.cls}`}
               >
-                {formatCents(s.value)}
+                <span>{formatCents(s.value)}</span>
+                {s.detail && (
+                  <span className="text-[13px] font-medium text-muted-foreground">
+                    {s.detail}
+                  </span>
+                )}
               </p>
             </div>
           ))}

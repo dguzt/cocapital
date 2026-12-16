@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatCents,
+  formatPercentOf,
   sanitizeIntInput,
   sanitizeMoneyInput,
   solesToCents,
@@ -39,6 +40,22 @@ describe("formatCents", () => {
   });
   it("handles negatives (deltas in edit history)", () => {
     expect(formatCents(-4500)).toBe("-S/ 45.00");
+  });
+});
+
+describe("formatPercentOf", () => {
+  it("shows no decimals when the percentage is exact", () => {
+    expect(formatPercentOf(1750, 35000)).toBe("5%");
+    expect(formatPercentOf(0, 35000)).toBe("0%");
+    expect(formatPercentOf(70000, 35000)).toBe("200%");
+  });
+  it("shows at most one decimal", () => {
+    expect(formatPercentOf(4750, 30000)).toBe("15.8%");
+    expect(formatPercentOf(12250, 100000)).toBe("12.3%");
+    expect(formatPercentOf(100, 12000)).toBe("0.8%");
+  });
+  it("hides the cent rounding of small amounts: 5% of S/ 33.33", () => {
+    expect(formatPercentOf(167, 3333)).toBe("5%");
   });
 });
 

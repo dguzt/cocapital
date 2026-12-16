@@ -109,6 +109,8 @@ Outcome of a grilling session that turned D2's direction into a buildable MVP. E
    5. **Dashboard** — unchanged; "Prestado" reflects loans, Actividad shows auto-written Préstamo/Cobro movements.
    - **Seed data:** Diego + Rosa; borrower **Karina**, loan S/300 @ 10%, 4 cuotas mensuales — 1 cobrada, 1 vencida, 2 pendientes (all states visible).
 
+**12. Displayed rate = what the loan really earns.** Loan detail shows `expected interest / capital`, not the agreed `rate_bps`: editing cuotas in the wizard moves the interest, and the percentage must match the profit beside it. At most one decimal, labeled "total" so nobody reads it as monthly.
+
 **Informational only:** show **"interés anual ~X%"** = `rate × (365 / loan_length_in_days)`, labeled as a reference ROI figure, never mixed into Capital total.
 
 **Still out of scope (fast-follows):** partial/prepayment/mora/refinancing, double-confirmation UI, per-borrower history screen, inventory deepening.
